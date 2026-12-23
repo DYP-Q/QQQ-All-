@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -145,6 +146,158 @@
             border-radius: 50%;
             display: inline-block;
         }
+
+        /* ===== 주차 배지 (클릭 가능한 배지) ===== */
+        .gauge-badge.is-clickable { cursor: pointer; }
+        .gauge-badge.is-clickable:focus-visible { outline: 2px solid #262272; outline-offset: 2px; }
+
+        /* ===== 보고서 팝업 ===== */
+        .rpt-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+        .rpt-overlay.open { display: flex; }
+        .rpt-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 780px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+        }
+        .rpt-head {
+            background: #262272;
+            color: #ffffff;
+            padding: 18px 24px;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        .rpt-sub { font-size: 12px; opacity: 0.8; margin-bottom: 4px; }
+        .rpt-title { font-size: 20px; font-weight: 800; margin: 0; }
+        .rpt-close {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .rpt-close:hover { background: rgba(255, 255, 255, 0.25); }
+        .rpt-body {
+            padding: 20px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .rpt-summary {
+            border-radius: 12px;
+            padding: 14px 16px;
+            border: 1px solid;
+        }
+        .rpt-summary.normal  { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+        .rpt-summary.delayed { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .rpt-summary.overdue { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .rpt-summary-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+            font-weight: 800;
+            font-size: 15px;
+        }
+        .rpt-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid currentColor;
+        }
+        .rpt-summary p { margin: 0; font-size: 13px; line-height: 1.6; }
+        .rpt-section h4 {
+            font-size: 13px;
+            font-weight: 800;
+            color: #262272;
+            margin: 0 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .rpt-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 16px;
+            margin: 0;
+        }
+        .rpt-field dt { font-size: 11px; color: #64748b; font-weight: 600; }
+        .rpt-field dd { margin: 2px 0 0; font-size: 13px; color: #0f172a; font-weight: 600; word-break: keep-all; }
+        .rpt-text {
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            color: #1e293b;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+        .rpt-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+        }
+        .rpt-photo {
+            margin: 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+        .rpt-photo a { display: block; }
+        .rpt-photo img { width: 100%; height: 150px; object-fit: cover; display: block; }
+        .rpt-photo-fallback {
+            display: none;
+            height: 150px;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+            padding: 8px;
+        }
+        .rpt-photo-cap { font-size: 11px; color: #64748b; padding: 6px 8px; }
+        .rpt-note { font-size: 11px; color: #94a3b8; margin-top: 8px; }
+        .rpt-empty { font-size: 12px; color: #94a3b8; padding: 6px 0; }
+        .rpt-hist {
+            display: grid;
+            grid-template-columns: 56px 1fr 1fr 1.4fr;
+            gap: 6px;
+            font-size: 12px;
+            align-items: center;
+            padding: 6px 8px;
+            border-radius: 8px;
+        }
+        .rpt-hist.is-current { background: #eef2ff; font-weight: 700; }
+        .rpt-hist-head { color: #64748b; font-weight: 700; }
+        @media (max-width: 560px) {
+            .rpt-grid { grid-template-columns: 1fr; }
+            .rpt-hist { grid-template-columns: 48px 1fr 1fr; }
+            .rpt-hist > :nth-child(4) { grid-column: 1 / -1; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
@@ -155,8 +308,7 @@
             <div class="header-main-text">개선대책 유효성 점검 현황</div>
         </div>
         <div class="header-right">
-            <!-- 변경된 상세 원본 시트 주소 반영 -->
-            <a href="https://docs.google.com/spreadsheets/d/12lp4xoI1m0-bWKUlqQqBKDOsXdqM35jgfLq-sE3GyoI/edit?gid=359651245#gid=359651245" 
+            <a href="https://docs.google.com/spreadsheets/d/1CAAK11qrimDmHXvii7zRcUaWFTY6ENMT-LB7q5nrJz4/edit?gid=359651245#gid=359651245"
                target="_blank" class="btn-sheet">
                 📊 상세 원본 시트 열기
             </a>
@@ -170,9 +322,9 @@
     <!-- Main Container -->
     <main class="max-w-7xl mx-auto px-4 space-y-5">
 
-        <!-- 현황판 6개 (좌측 3개 / 우측 3개 수직 배치, 글자 크기 30% 축소) -->
+        <!-- 현황판 6개 -->
         <div class="kpi-grid">
-            
+
             <!-- 좌측 컬럼 -->
             <div class="flex flex-col space-y-4">
                 <!-- 1. 전체 관리 항목 -->
@@ -275,7 +427,7 @@
             <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-3">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">개선 대책 상세 진행 목록</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">* 색상 기준: 초록(정상, ≤2일), 주황(지연, 3~5일), 빨강(경과, &gt;5일)</p>
+                    <p class="text-xs text-slate-400 mt-0.5">* 색상 기준: 초록(정상, ≤2일), 주황(지연, 3~5일), 빨강(경과, &gt;5일) · 색이 있는 주차 배지를 누르면 보고서가 열립니다</p>
                 </div>
                 <!-- C열 업체명 기준 필터 셀렉트박스 -->
                 <div class="flex items-center space-x-2 shrink-0">
@@ -308,39 +460,58 @@
 
     </main>
 
+    <!-- 보고서 팝업 -->
+    <div id="rpt-overlay" class="rpt-overlay" aria-hidden="true">
+        <div class="rpt-modal" role="dialog" aria-modal="true" aria-labelledby="rpt-title">
+            <div class="rpt-head">
+                <div>
+                    <div class="rpt-sub" id="rpt-sub"></div>
+                    <h2 class="rpt-title" id="rpt-title"></h2>
+                </div>
+                <button type="button" class="rpt-close" id="rpt-close" aria-label="닫기">✕</button>
+            </div>
+            <div class="rpt-body" id="rpt-body"></div>
+        </div>
+    </div>
+
     <!-- JavaScript 로직 -->
     <script>
-        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrq5KCatFPs65-KfHtPbfMFMwh9WQpRZx-Fer9qZ2VlXbiE750gcYxYp3b2w7VZfFMBOScOBDjxUFv/pub?output=csv";
+        // ============================================================
+        // 설정
+        // ============================================================
+        // 1) 점검표 시트 CSV (기존 설정 그대로)
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCGmQTOQd1DK4cmMzKU618FjIvvcwcSCgX3PBwtNF0i7_Q6aK3Hux-W56QCwAwNY7O2bff6zZ01RZm/pub?gid=359651245&single=true&output=csv";
 
-        let allParsedData = [];
+        // 2) 응답 시트 CSV (OSA 유효성 점검표_v1 의 응답 탭)
+        //    개선내용 · 대상 Lot · 점검 사진 표시용.
+        //    gid=1407402875 은 Form_Responses3 (응답) 탭입니다.
+        const FORM_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCGmQTOQd1DK4cmMzKU618FjIvvcwcSCgX3PBwtNF0i7_Q6aK3Hux-W56QCwAwNY7O2bff6zZ01RZm/pub?gid=1407402875&single=true&output=csv";
 
-        window.addEventListener('DOMContentLoaded', () => {
-            // GitHub Pages 마크다운 잔여 텍스트(QQQ 등)만 선택적으로 숨김 처리
-            document.querySelectorAll('h1, p').forEach(el => {
-                if (el.textContent.trim() === 'QQQ' || el.textContent.includes('<!DOCTYPE')) {
-                    el.style.display = 'none';
-                }
-            });
+        const PERIOD_LABELS = ['1주', '2주', '3주', '4주', '2달', '3달', '4달', '6달'];
+        const DAY_MS = 1000 * 60 * 60 * 24;
+        const PHOTO_MATCH_TOLERANCE_DAYS = 7;   // 실시일과 응답 제출일 사이 허용 차이(일)
+        const MAX_PHOTOS = 3;                   // 점검 1건당 표시할 최대 사진 수
 
-            fetchAndRenderData();
-            setInterval(fetchAndRenderData, 60000);
-        });
+        const BADGE_CLASS = {
+            normal:  'bg-emerald-500 text-white',
+            delayed: 'bg-amber-500 text-white ring-2 ring-amber-200',
+            overdue: 'bg-rose-500 text-white ring-2 ring-rose-200'
+        };
+        const STATUS_LABEL = { normal: '정상', delayed: '지연', overdue: '경과', none: '미실시' };
 
-        async function fetchAndRenderData() {
-            const targetUrl = SHEET_CSV_URL + (SHEET_CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+        // 상태 데이터
+        let allParsedData = [];   // 점검표 가공 데이터 (항목별 steps 포함)
+        let formRows = [];        // 응답 시트 행
+        let formCols = {};        // 응답 시트 열 위치
+        let formStatus = '';      // 응답 시트 상태 메시지 (팝업에 원인 표시용)
 
-            try {
-                const response = await fetch(targetUrl, { cache: 'no-store' });
-                if (!response.ok) throw new Error('네트워크 응답 오류 발생');
-                
-                const csvText = await response.text();
-                parseCSVAndRender(csvText);
-
-                document.getElementById('sync-status').textContent = '연동 완료 (' + new Date().toLocaleTimeString() + ')';
-            } catch (error) {
-                console.error(error);
-                document.getElementById('sync-status').textContent = '연동 실패';
-            }
+        // ============================================================
+        // 공통 유틸
+        // ============================================================
+        function esc(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
         }
 
         function parseDate(str) {
@@ -390,6 +561,116 @@
             return arr;
         }
 
+        // 기준일 대비 실시일 → 상태 판정 (기존 기준 동일: ≤2 정상, 3~5 지연, >5 경과)
+        function classify(execDate, stdDate) {
+            if (!execDate || !stdDate) return { status: 'normal', days: null };
+            const days = Math.round((execDate.getTime() - stdDate.getTime()) / DAY_MS);
+            if (days > 5) return { status: 'overdue', days };
+            if (days >= 3) return { status: 'delayed', days };
+            return { status: 'normal', days };
+        }
+
+        function statusText(st) {
+            if (st.status === 'none') return '미실시';
+            if (st.status === 'overdue') return `경과 (+${st.days}일 지연)`;
+            if (st.status === 'delayed') return `지연 (+${st.days}일 지연)`;
+            if (st.days === null) return '정상 완료';
+            return st.days < 0 ? `정상 (${Math.abs(st.days)}일 조기완료)` : `정상 (+${st.days}일 이내)`;
+        }
+
+        // ============================================================
+        // 데이터 로드
+        // ============================================================
+        async function fetchCSV(url) {
+            const targetUrl = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+            const response = await fetch(targetUrl, { cache: 'no-store' });
+            if (!response.ok) throw new Error('네트워크 응답 오류 발생');
+            return response.text();
+        }
+
+        async function fetchAndRenderData() {
+            try {
+                const csvText = await fetchCSV(SHEET_CSV_URL);
+                parseCSVAndRender(csvText);
+                document.getElementById('sync-status').textContent = '연동 완료 (' + new Date().toLocaleTimeString() + ')';
+            } catch (error) {
+                console.error(error);
+                document.getElementById('sync-status').textContent = '연동 실패';
+            }
+
+            if (FORM_CSV_URL) {
+                try {
+                    parseFormCSV(await fetchCSV(FORM_CSV_URL));
+                } catch (error) {
+                    console.warn('응답 시트를 불러오지 못했습니다.', error);
+                    formRows = [];
+                    formStatus = '응답 시트를 불러오지 못했습니다. 게시 URL과 공유 설정을 확인하세요.';
+                }
+            } else {
+                formStatus = '응답 시트 URL(FORM_CSV_URL)이 설정되지 않았습니다.';
+            }
+        }
+
+        // 응답 시트: 신속번호 / 개선내용 / Lot / 제출일 / 사진(Drive 링크)
+        function parseFormCSV(csvText) {
+            const rows = parseCSVToArray(csvText).filter(r => r.some(c => c && c.trim() !== ''));
+            if (rows.length < 2) {
+                formRows = [];
+                formStatus = '응답 시트에 데이터 행이 없습니다.';
+                return;
+            }
+
+            // 헤더 행 찾기: 처음 5행 안에서 '신속' 열이 있는 행
+            const headerRowIdx = rows.slice(0, 5).findIndex(r => r.some(c => (c || '').replace(/\s+/g, '').includes('신속')));
+            if (headerRowIdx === -1) {
+                formRows = [];
+                formStatus = `응답 시트에서 '신속 번호' 열을 찾지 못했습니다. 이 주소가 응답 탭인지 확인하세요. (첫 행: ${rows[0].slice(0, 6).join(' | ')})`;
+                return;
+            }
+
+            const header = rows[headerRowIdx].map(h => (h || '').replace(/\s+/g, ''));
+            const find = key => header.findIndex(h => h.includes(key));
+            formCols = {
+                id:      find('신속'),
+                improve: find('개선내용'),
+                lot:     find('Lot')
+            };
+            const cell = (r, idx) => (idx >= 0 && r[idx]) ? r[idx].trim() : '';
+
+            formRows = rows.slice(headerRowIdx + 1).map(r => {
+                const time = cell(r, 0);
+                return {
+                    time,
+                    date: parseDate(time),
+                    id: cell(r, formCols.id),
+                    improve: cell(r, formCols.improve),
+                    lot: cell(r, formCols.lot),
+                    photos: extractDrivePhotoIds(r)
+                };
+            }).filter(r => r.id);
+
+            formStatus = formRows.length ? '' : '응답 시트는 읽었지만 신속번호가 있는 행이 없습니다.';
+        }
+
+        // 행의 모든 칸에서 Google Drive 파일 ID 추출 (최대 MAX_PHOTOS장)
+        function extractDrivePhotoIds(cells) {
+            const seen = new Set();
+            const ids = [];
+            cells.forEach(cellText => {
+                String(cellText || '').split(/[\s,]+/).forEach(tok => {
+                    if (!tok.includes('drive.google.com')) return;
+                    const m = tok.match(/[?&]id=([-\w]+)/) || tok.match(/\/d\/([-\w]+)/);
+                    if (!m || seen.has(m[1])) return;
+                    seen.add(m[1]);
+                    ids.push(m[1]);
+                });
+            });
+            return ids.slice(0, MAX_PHOTOS);
+        }
+
+        // ============================================================
+        // 점검표 파싱 · 렌더링
+        // ============================================================
         function parseCSVAndRender(csvText) {
             const rows = parseCSVToArray(csvText);
             if (rows.length < 2) return;
@@ -401,7 +682,6 @@
                     break;
                 }
             }
-
             if (headerIndex === -1) return;
 
             const dataRows = rows.slice(headerIndex + 1);
@@ -416,15 +696,13 @@
             let delayedItemsCount = 0;
             let overdueItemsCount = 0;
 
-            let partnersStats = {};
-            let parsedItems = [];
-
-            const periodLabels = ['1주', '2주', '3주', '4주', '2달', '3달', '4달', '6달'];
+            const partnersStats = {};
+            const parsedItems = [];
 
             let i = 0;
             while (i < dataRows.length) {
                 const row1 = dataRows[i];
-                
+
                 if (row1 && row1[0] && row1[0].trim() !== '' && !row1[0].includes('점검') && !row1[0].includes('기준일')) {
                     const id = row1[0].trim();
 
@@ -444,22 +722,16 @@
                     totalItems++;
 
                     if (!partnersStats[osa]) {
-                        partnersStats[osa] = {
-                            items: 0,
-                            doneSteps: 0,
-                            normal: 0,
-                            delayed: 0,
-                            overdue: 0
-                        };
+                        partnersStats[osa] = { items: 0, doneSteps: 0, normal: 0, delayed: 0, overdue: 0 };
                     }
                     partnersStats[osa].items++;
 
+                    // 기준일 행 / 실시일 행 찾기
                     let rowStandard = row1;
                     let rowExecution = [];
-                    
                     for (let k = 0; k <= 3; k++) {
                         if (i + k < dataRows.length) {
-                            let candidate = dataRows[i + k];
+                            const candidate = dataRows[i + k];
                             if (k > 0 && candidate[0] && candidate[0].trim() !== '' && !candidate[0].includes('점검')) {
                                 break;
                             }
@@ -478,57 +750,46 @@
                     }
                     const startCol = labelColIdx !== -1 ? labelColIdx + 1 : 10;
 
-                    let gaugeHtml = '<div class="flex flex-wrap gap-1.5 items-center">';
+                    // 주차별 상태를 steps 배열로 보관 (팝업 보고서에서 사용)
+                    const steps = [];
                     let itemHasDelayed = false;
                     let itemHasOverdue = false;
 
-                    for (let idx = 0; idx < 8; idx++) {
-                        let col = startCol + idx;
-                        let stdVal = (rowStandard && rowStandard[col]) ? rowStandard[col].trim() : '';
-                        let execVal = (rowExecution && rowExecution[col]) ? rowExecution[col].trim() : '';
+                    for (let idx = 0; idx < PERIOD_LABELS.length; idx++) {
+                        const col = startCol + idx;
+                        const stdVal = (rowStandard && rowStandard[col]) ? rowStandard[col].trim() : '';
+                        const execVal = (rowExecution && rowExecution[col]) ? rowExecution[col].trim() : '';
 
                         if (execVal.length > 5) {
                             totalDoneSteps++;
                             partnersStats[osa].doneSteps++;
 
-                            let dtExec = parseDate(execVal);
-                            let dtStd = parseDate(stdVal);
-
-                            let badgeColor = 'bg-emerald-500 text-white';
-                            let statusText = '정상 완료';
-
-                            if (dtExec && dtStd) {
-                                let diffDays = Math.round((dtExec.getTime() - dtStd.getTime()) / (1000 * 60 * 60 * 24));
-
-                                if (diffDays > 5) {
-                                    badgeColor = 'bg-rose-500 text-white ring-2 ring-rose-200';
-                                    statusText = `경과 (+${diffDays}일 지연)`;
-                                    overdueSteps++;
-                                    partnersStats[osa].overdue++;
-                                    itemHasOverdue = true;
-                                } else if (diffDays >= 3) {
-                                    badgeColor = 'bg-amber-500 text-white ring-2 ring-amber-200';
-                                    statusText = `지연 (+${diffDays}일 지연)`;
-                                    delayedSteps++;
-                                    partnersStats[osa].delayed++;
-                                    itemHasDelayed = true;
-                                } else {
-                                    normalSteps++;
-                                    partnersStats[osa].normal++;
-                                    statusText = diffDays < 0 ? `정상 (${Math.abs(diffDays)}일 조기완료)` : `정상 (+${diffDays}일 이내)`;
-                                }
+                            const { status, days } = classify(parseDate(execVal), parseDate(stdVal));
+                            if (status === 'overdue') {
+                                overdueSteps++; partnersStats[osa].overdue++; itemHasOverdue = true;
+                            } else if (status === 'delayed') {
+                                delayedSteps++; partnersStats[osa].delayed++; itemHasDelayed = true;
                             } else {
-                                normalSteps++;
-                                partnersStats[osa].normal++;
+                                normalSteps++; partnersStats[osa].normal++;
                             }
-
-                            let titleText = `[${periodLabels[idx]}] 기준일: ${stdVal || '-'} / 실시일: ${execVal} (${statusText})`;
-                            gaugeHtml += `<span class="px-2.5 py-1 text-xs font-bold rounded-md ${badgeColor} shadow-sm cursor-help transition-transform hover:scale-105 whitespace-nowrap" title="${titleText}">${periodLabels[idx]}</span>`;
+                            steps.push({ label: PERIOD_LABELS[idx], std: stdVal, exec: execVal, status, days });
                         } else {
-                            let titleText = `[${periodLabels[idx]}] 기준일: ${stdVal || '-'} (미실시)`;
-                            gaugeHtml += `<span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-200 text-slate-500 cursor-help whitespace-nowrap" title="${titleText}">${periodLabels[idx]}</span>`;
+                            steps.push({ label: PERIOD_LABELS[idx], std: stdVal, exec: '', status: 'none', days: null });
                         }
                     }
+
+                    // 기간별 배지 HTML (완료 주차만 클릭 가능)
+                    let gaugeHtml = '<div class="flex flex-wrap gap-1.5 items-center">';
+                    steps.forEach((st, idx) => {
+                        const label = PERIOD_LABELS[idx];
+                        if (st.status === 'none') {
+                            const tip = `[${label}] 기준일: ${st.std || '-'} (미실시)`;
+                            gaugeHtml += `<span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-200 text-slate-500 cursor-help whitespace-nowrap" title="${esc(tip)}">${label}</span>`;
+                        } else {
+                            const tip = `[${label}] 기준일: ${st.std || '-'} / 실시일: ${st.exec} (${statusText(st)}) · 클릭하면 보고서`;
+                            gaugeHtml += `<span class="gauge-badge is-clickable px-2.5 py-1 text-xs font-bold rounded-md ${BADGE_CLASS[st.status]} shadow-sm transition-transform hover:scale-105 whitespace-nowrap" role="button" tabindex="0" data-id="${esc(id)}" data-idx="${idx}" title="${esc(tip)}">${label}</span>`;
+                        }
+                    });
                     gaugeHtml += '</div>';
 
                     if (itemHasOverdue) {
@@ -539,16 +800,14 @@
                         normalItemsCount++;
                     }
 
-                    parsedItems.push({
-                        id, date, osa, client, productName, defect, gaugeHtml
-                    });
+                    parsedItems.push({ id, date, osa, client, productName, defect, steps, gaugeHtml });
                 }
                 i++;
             }
 
             allParsedData = parsedItems;
 
-            const totalPossibleSteps = totalItems * 8;
+            const totalPossibleSteps = totalItems * PERIOD_LABELS.length;
             const completionRate = totalPossibleSteps > 0 ? Math.round((totalDoneSteps / totalPossibleSteps) * 100) : 0;
             const partnerNames = Object.keys(partnersStats);
 
@@ -581,7 +840,7 @@
 
             Object.keys(partnersStats).forEach(osa => {
                 const st = partnersStats[osa];
-                const maxSteps = st.items * 8;
+                const maxSteps = st.items * PERIOD_LABELS.length;
                 const rate = maxSteps > 0 ? Math.round((st.doneSteps / maxSteps) * 100) : 0;
 
                 let statusBadge = `<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-700 whitespace-nowrap">정상 진행</span>`;
@@ -595,7 +854,7 @@
                     <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
                         <div class="flex justify-between items-center mb-2">
                             <div class="flex items-center space-x-2">
-                                <span class="font-bold text-sm text-indigo-950 whitespace-nowrap">${osa}</span>
+                                <span class="font-bold text-sm text-indigo-950 whitespace-nowrap">${esc(osa)}</span>
                                 <span class="text-xs text-slate-500 font-medium whitespace-nowrap">(${st.items}건)</span>
                             </div>
                             ${statusBadge}
@@ -623,7 +882,7 @@
             const currentVal = selectEl.value;
             let optionsHtml = '<option value="ALL">전체 업체 보기</option>';
             partnerNames.forEach(name => {
-                optionsHtml += `<option value="${name}">${name}</option>`;
+                optionsHtml += `<option value="${esc(name)}">${esc(name)}</option>`;
             });
             selectEl.innerHTML = optionsHtml;
             if (partnerNames.includes(currentVal)) {
@@ -638,8 +897,7 @@
             if (selectedPartner === 'ALL') {
                 renderTable(allParsedData);
             } else {
-                const filtered = allParsedData.filter(item => item.osa === selectedPartner);
-                renderTable(filtered);
+                renderTable(allParsedData.filter(item => item.osa === selectedPartner));
             }
         }
 
@@ -648,12 +906,12 @@
             items.forEach(item => {
                 tableHtml += `
                     <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-3.5 font-bold text-slate-900 bg-white whitespace-nowrap" rowspan="2" style="vertical-align: middle;">${item.id}</td>
-                        <td class="p-3 text-slate-600 text-xs whitespace-nowrap">${item.date}</td>
-                        <td class="p-3 font-semibold text-indigo-900 text-xs whitespace-nowrap">${item.osa}</td>
-                        <td class="p-3 text-slate-700 font-medium text-xs whitespace-nowrap">${item.client}</td>
-                        <td class="p-3 text-slate-700 text-xs">${item.productName}</td>
-                        <td class="p-3 text-slate-600 text-xs">${item.defect}</td>
+                        <td class="p-3.5 font-bold text-slate-900 bg-white whitespace-nowrap" rowspan="2" style="vertical-align: middle;">${esc(item.id)}</td>
+                        <td class="p-3 text-slate-600 text-xs whitespace-nowrap">${esc(item.date)}</td>
+                        <td class="p-3 font-semibold text-indigo-900 text-xs whitespace-nowrap">${esc(item.osa)}</td>
+                        <td class="p-3 text-slate-700 font-medium text-xs whitespace-nowrap">${esc(item.client)}</td>
+                        <td class="p-3 text-slate-700 text-xs">${esc(item.productName)}</td>
+                        <td class="p-3 text-slate-600 text-xs">${esc(item.defect)}</td>
                     </tr>
                     <tr class="hover:bg-slate-50/50 transition-colors bg-slate-50/70 border-b border-slate-200">
                         <td class="p-3" colspan="5">
@@ -668,6 +926,211 @@
 
             document.getElementById('table-body').innerHTML = tableHtml || `<tr><td colspan="6" class="p-6 text-center text-slate-400">조건에 해당하는 데이터가 없습니다.</td></tr>`;
         }
+
+        // ============================================================
+        // 보고서 팝업
+        // ============================================================
+        const overlay = document.getElementById('rpt-overlay');
+
+        function openReport(id, idx) {
+            const item = allParsedData.find(d => d.id === id);
+            const st = item && item.steps[idx];
+            if (!st || st.status === 'none') return;
+
+            document.getElementById('rpt-sub').textContent = `${item.osa} · ${item.client || '고객사 미지정'}`;
+            document.getElementById('rpt-title').textContent = `${item.id} · ${PERIOD_LABELS[idx]} 점검 보고서`;
+            document.getElementById('rpt-body').innerHTML = buildReportHtml(item, idx);
+
+            overlay.classList.add('open');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('rpt-close').focus();
+        }
+
+        function closeReport() {
+            overlay.classList.remove('open');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        // 실시일과 가장 가까운(±허용범위 이내) 응답 제출 1건
+        function pickSubmission(id, execDate) {
+            if (!execDate) return null;
+            let best = null;
+            let bestGap = Infinity;
+            formRows.forEach(r => {
+                if (r.id !== id || !r.date) return;
+                const gap = Math.abs(Math.round((r.date.getTime() - execDate.getTime()) / DAY_MS));
+                if (gap < bestGap) { bestGap = gap; best = r; }
+            });
+            return bestGap <= PHOTO_MATCH_TOLERANCE_DAYS ? best : null;
+        }
+
+        function latestSubmission(id) {
+            let best = null;
+            formRows.forEach(r => {
+                if (r.id === id && r.date && (!best || r.date > best.date)) best = r;
+            });
+            return best;
+        }
+
+        function field(label, value) {
+            return `<div class="rpt-field"><dt>${esc(label)}</dt><dd>${esc(value || '-')}</dd></div>`;
+        }
+
+        function buildSummary(item, idx, st) {
+            const label = PERIOD_LABELS[idx];
+            let msg;
+            if (st.status === 'overdue') {
+                msg = `${label} 점검은 기준일(${st.std}) 대비 ${st.days}일 늦게 실시되어 경과(5일 초과) 상태입니다. 지연 사유와 후속 조치 확인이 필요합니다.`;
+            } else if (st.status === 'delayed') {
+                msg = `${label} 점검은 기준일(${st.std}) 대비 ${st.days}일 늦게 실시되어 지연 상태입니다.`;
+            } else if (st.days === null) {
+                msg = `${label} 점검이 완료되었습니다.`;
+            } else if (st.days < 0) {
+                msg = `${label} 점검은 기준일(${st.std})보다 ${Math.abs(st.days)}일 일찍 완료되었습니다.`;
+            } else {
+                msg = `${label} 점검은 기준일(${st.std}) 대비 ${st.days}일 이내에 완료되었습니다.`;
+            }
+            return `
+                <div class="rpt-summary ${st.status}">
+                    <div class="rpt-summary-top">
+                        <span class="rpt-pill">${esc(STATUS_LABEL[st.status])}</span>
+                        ${esc(label)} 점검 · ${esc(statusText(st))}
+                    </div>
+                    <p>${esc(msg)}</p>
+                </div>`;
+        }
+
+        function photoCard(fileId, n) {
+            const thumb = `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
+            const original = `https://drive.google.com/file/d/${fileId}/view`;
+            return `
+                <figure class="rpt-photo">
+                    <a href="${original}" target="_blank" rel="noopener">
+                        <img src="${thumb}" alt="점검 사진 ${n}" loading="lazy"
+                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <div class="rpt-photo-fallback">미리보기를 불러올 수 없습니다<br>(클릭하여 원본 열기)</div>
+                    </a>
+                    <figcaption class="rpt-photo-cap">사진 ${n}</figcaption>
+                </figure>`;
+        }
+
+        function buildReportHtml(item, idx) {
+            const st = item.steps[idx];
+            const label = PERIOD_LABELS[idx];
+            const formLoaded = formRows.length > 0;
+            const matched = pickSubmission(item.id, parseDate(st.exec));
+            const ref = matched || latestSubmission(item.id);
+
+            // 1. 요약
+            const summary = buildSummary(item, idx, st);
+
+            // 2. 항목 정보
+            const infoSection = `
+                <div class="rpt-section">
+                    <h4>항목 정보</h4>
+                    <dl class="rpt-grid">
+                        ${field('관리번호', item.id)}
+                        ${field('발생일', item.date)}
+                        ${field('OSA(협력사)', item.osa)}
+                        ${field('고객사', item.client)}
+                        ${field('품명', item.productName)}
+                        ${field('불량내용', item.defect)}
+                    </dl>
+                </div>`;
+
+            // 3. 점검 결과
+            const daysText = st.days === null ? '-' : (st.days > 0 ? `+${st.days}일` : `${st.days}일`);
+            const checkSection = `
+                <div class="rpt-section">
+                    <h4>${esc(label)} 점검 결과</h4>
+                    <dl class="rpt-grid">
+                        ${field('기준일', st.std)}
+                        ${field('실시일', st.exec || '미실시')}
+                        ${field('판정', statusText(st))}
+                        ${field('기준일 대비', daysText)}
+                    </dl>
+                </div>`;
+
+            // 4. 개선대책 내용 (응답 시트)
+            let improveBody;
+            if (!formLoaded) {
+                improveBody = `<div class="rpt-empty">${esc(formStatus || '응답 시트가 연결되지 않았습니다.')}</div>`;
+            } else if (!ref) {
+                improveBody = `<div class="rpt-empty">등록된 개선대책 응답이 없습니다.</div>`;
+            } else {
+                improveBody = `
+                    ${matched ? '' : `<div class="rpt-empty">이 점검일과 맞는 응답이 없어 가장 최근 제출 내용을 표시합니다.</div>`}
+                    <dl class="rpt-grid" style="margin-bottom: 10px;">
+                        ${field('제출 시각', ref.time)}
+                        ${field('대상 Lot', ref.lot)}
+                    </dl>
+                    <div class="rpt-text">${esc(ref.improve || '-')}</div>`;
+            }
+            const improveSection = `
+                <div class="rpt-section">
+                    <h4>개선 대책 내용</h4>
+                    ${improveBody}
+                </div>`;
+
+            // 5. 점검 사진 (최대 3장)
+            const photoIds = matched ? matched.photos.slice(0, MAX_PHOTOS) : [];
+            let photoBody;
+            if (photoIds.length) {
+                photoBody = `
+                    <div class="rpt-photos">
+                        ${photoIds.map((pid, n) => photoCard(pid, n + 1)).join('')}
+                    </div>
+                    <div class="rpt-note">사진이 보이지 않으면 Drive 파일의 공유 설정(링크가 있는 모든 사용자)을 확인하세요.</div>`;
+            } else {
+                photoBody = `<div class="rpt-empty">${formLoaded ? '이 점검 시점에 연결된 사진이 없습니다.' : esc(formStatus || '응답 시트가 연결되지 않아 사진을 불러올 수 없습니다.')}</div>`;
+            }
+            const photoSection = `
+                <div class="rpt-section">
+                    <h4>점검 사진</h4>
+                    ${photoBody}
+                </div>`;
+
+            return summary + infoSection + checkSection + improveSection + photoSection;
+        }
+
+        // ============================================================
+        // 초기화 / 이벤트
+        // ============================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            // GitHub Pages 마크다운 잔여 텍스트(QQQ 등)만 선택적으로 숨김 처리
+            document.querySelectorAll('h1, p').forEach(el => {
+                if (el.textContent.trim() === 'QQQ' || el.textContent.includes('<!DOCTYPE')) {
+                    el.style.display = 'none';
+                }
+            });
+
+            // 주차 배지 클릭 → 보고서 팝업 (이벤트 위임)
+            const tbody = document.getElementById('table-body');
+            tbody.addEventListener('click', e => {
+                const badge = e.target.closest('.gauge-badge');
+                if (badge) openReport(badge.dataset.id, Number(badge.dataset.idx));
+            });
+            tbody.addEventListener('keydown', e => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                const badge = e.target.closest && e.target.closest('.gauge-badge');
+                if (badge) {
+                    e.preventDefault();
+                    openReport(badge.dataset.id, Number(badge.dataset.idx));
+                }
+            });
+
+            // 팝업 닫기: 닫기 버튼 / 바깥 영역 클릭 / ESC
+            document.getElementById('rpt-close').addEventListener('click', closeReport);
+            overlay.addEventListener('click', e => { if (e.target === overlay) closeReport(); });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && overlay.classList.contains('open')) closeReport();
+            });
+
+            fetchAndRenderData();
+            setInterval(fetchAndRenderData, 60000);
+        });
     </script>
 </body>
 </html>

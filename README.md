@@ -485,7 +485,7 @@
         // 2) 응답 시트 CSV (OSA 유효성 점검표_v1 의 응답 탭)
         //    개선내용 · 대상 Lot · 점검 사진 표시용.
         //    gid=1407402875 은 Form_Responses3 (응답) 탭입니다.
-        const FORM_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrq5KCatFPs65-KfHtPbfMFMwh9WQpRZx-Fer9qZ2VlXbiE750gcYxYp3b2w7VZfFMBOScOBDjxUFv/pub?output=csv";
+        const FORM_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrq5KCatFPs65-KfHtPbfMFMwh9WQpRZx-Fer9qZ2VlXbiE750gcYxYp3b2w7VZfFMBOScOBDjxUFv/pub?gid=1407402875&single=true&output=csv";
 
         const PERIOD_LABELS = ['1주', '2주', '3주', '4주', '2달', '3달', '4달', '6달'];
         const DAY_MS = 1000 * 60 * 60 * 24;
